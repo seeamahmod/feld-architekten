@@ -85,7 +85,7 @@ export function ServicePage() {
           <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 md:items-end lg:flex lg:items-start">
             {s.projects.map(projectBySlug).map((p) => (
               <div key={p!.slug} className={p!.shape === "wide" ? "min-w-0 lg:max-w-[872px] lg:basis-0 lg:grow-[872]" : "min-w-0 lg:max-w-[424px] lg:basis-0 lg:grow-[424]"}>
-                <ProjectCard project={p!} sizes="(min-width: 768px) 60vw, 100vw" />
+                <ProjectCard project={p!} sizes="(min-width: 1366px) 872px, (min-width: 768px) 60vw, 100vw" />
               </div>
             ))}
           </div>

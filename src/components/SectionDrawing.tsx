@@ -6,6 +6,8 @@ const FLAT = 300;
 const WIDTH = 1320;
 const HEIGHT = 420;
 const STEP = WIDTH / 10;
+/** The ground runs on past the drawing, for screens wider than it. */
+const BEYOND = 700;
 
 const mix = (from: number, to: number, p: number) => from + (to - from) * p;
 
@@ -15,12 +17,15 @@ const heights = (ground: number[], p: number) => ground.map((y) => mix(FLAT, y, 
 /** How fast the ground falls at one of the eleven points. */
 const fall = (ys: number[], i: number) => (ys[Math.min(10, i + 1)] - ys[Math.max(0, i - 1)]) / 2;
 
-/** A soft line through the heights. */
+/** A soft line through the heights, level again far outside. */
 function line(ys: number[]) {
-  return ys.slice(1).reduce((path, y, i) => {
+  const start = `M${-BEYOND} ${ys[0].toFixed(1)}C${-BEYOND / 2} ${ys[0].toFixed(1)} ${-STEP / 3} ${(ys[0] - fall(ys, 0) / 3).toFixed(1)} 0 ${ys[0].toFixed(1)}`;
+  const end = `C${WIDTH + STEP / 3} ${(ys[10] + fall(ys, 10) / 3).toFixed(1)} ${WIDTH + BEYOND / 2} ${ys[10].toFixed(1)} ${WIDTH + BEYOND} ${ys[10].toFixed(1)}`;
+  const middle = ys.slice(1).reduce((path, y, i) => {
     const x = i * STEP;
     return `${path}C${x + STEP / 3} ${(ys[i] + fall(ys, i) / 3).toFixed(1)} ${x + (STEP * 2) / 3} ${(y - fall(ys, i + 1) / 3).toFixed(1)} ${x + STEP} ${y.toFixed(1)}`;
-  }, `M0 ${ys[0].toFixed(1)}`);
+  }, start);
+  return middle + end;
 }
 
 /** Height of that same line anywhere between the points. */
@@ -47,7 +52,7 @@ export function SectionDrawing({ drawing: d, title }: { drawing: Drawing; title:
       const ys = heights(d.ground, state.p);
       const path = line(ys);
       edge.current?.setAttribute("d", path);
-      soil.current?.setAttribute("d", `${path}V${HEIGHT}H0Z`);
+      soil.current?.setAttribute("d", `${path}V${HEIGHT}H${-BEYOND}Z`);
       Array.from(trees.current?.children ?? []).forEach((tree, i) => tree.setAttribute("transform", `translate(${d.trees![i][0]} ${groundAt(d.trees![i][0], ys)})`));
     };
     const ctx = gsap.context(() => {
@@ -67,11 +72,11 @@ export function SectionDrawing({ drawing: d, title }: { drawing: Drawing; title:
 
   const ys = heights(d.ground, 1);
   return (
-    <svg ref={svg} role="img" aria-label={title} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMidYMid slice" className="drawing block h-[320px] w-full md:h-[420px]" fill="none" stroke="currentColor">
-      {d.water && <path d={`M${d.water.from} ${d.water.y}H${WIDTH}V${HEIGHT}H${d.water.from}Z`} className="fill-ink/6" stroke="none" />}
-      <path ref={soil} d={`${line(ys)}V${HEIGHT}H0Z`} className="fill-ash" stroke="none" />
+    <svg ref={svg} role="img" aria-label={title} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="drawing relative left-1/2 block h-[320px] w-[1006px] max-w-none -translate-x-1/2 overflow-visible md:h-[420px] md:w-[1320px]" fill="none" stroke="currentColor">
+      {d.water && <path d={`M${d.water.from} ${d.water.y}H${WIDTH + BEYOND}V${HEIGHT}H${d.water.from}Z`} className="fill-ink/6" stroke="none" />}
+      <path ref={soil} d={`${line(ys)}V${HEIGHT}H${-BEYOND}Z`} className="fill-ash" stroke="none" />
       <path ref={edge} d={line(ys)} strokeWidth={1.5} />
-      {d.water && <path d={`M${d.water.from} ${d.water.y}H${WIDTH}M${d.water.from + 60} ${d.water.y + 10}h120M${d.water.from + 150} ${d.water.y + 20}h90`} strokeWidth={0.75} />}
+      {d.water && <path d={`M${d.water.from} ${d.water.y}H${WIDTH + BEYOND}M${d.water.from + 60} ${d.water.y + 10}h120M${d.water.from + 150} ${d.water.y + 20}h90`} strokeWidth={0.75} />}
       <g ref={trees} strokeWidth={0.75}>
         {d.trees?.map(([x, r]) => (
           <g key={x} transform={`translate(${x} ${groundAt(x, ys)})`}>
