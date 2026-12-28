@@ -8,8 +8,8 @@ const arrow = "grid size-11 place-items-center rounded-feld transition-colors du
 export function RailControls({ rail, count, what }: { rail: Rail; count: number; what: string }) {
   const { first, last, start, end, move } = rail;
   return (
-    <div className="-my-3 flex items-center gap-1">
-      <p aria-live="polite" className="t-mono mr-2 text-stone">
+    <div className="-my-3 flex shrink-0 items-center gap-1 max-lg:-mr-3">
+      <p aria-live="polite" className="t-mono mr-1 whitespace-nowrap text-stone max-[389px]:sr-only lg:mr-2">
         <span className="sr-only">{what} </span>
         {two(first + 1)}
         {last > first && `–${two(last + 1)}`} / {two(count)}

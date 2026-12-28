@@ -33,7 +33,7 @@ export const PressPage = () => (
 
     <section className="pb-18 lg:pb-30">
       <div className="wrap">
-        <h2 className="sr-only">Facts</h2>
+        <h2 className="t-mono mb-5 text-stone">Facts</h2>
         <dl className="grid gap-x-6 border-t border-ink/16 md:grid-cols-2">
           {facts.map(([label, value]) => (
             <div key={label} className="grid grid-cols-[120px_1fr] items-baseline gap-4 border-b border-ink/16 py-4">

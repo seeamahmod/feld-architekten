@@ -13,7 +13,7 @@ export const ProjectCard = ({ project: p, sizes }: { project: Project; sizes: st
     <span className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
       <span className="flex items-center gap-3 md:gap-4">
         <span className="t-mono">{p.n}</span>
-        <span className="t-card max-md:text-xl">
+        <span className="t-card whitespace-nowrap max-lg:text-xl">
           <span className="link-line group-hover:bg-size-[100%_1px]">{p.name}</span>
         </span>
       </span>

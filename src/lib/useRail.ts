@@ -3,8 +3,8 @@ import { prefersReducedMotion } from "./motion";
 
 /** Scroll position at which each item stands on the left edge of the list. */
 function offsets(el: HTMLElement) {
-  const edge = parseFloat(getComputedStyle(el).paddingLeft);
-  return Array.from(el.children, (child) => (child as HTMLElement).offsetLeft - edge);
+  const items = Array.from(el.children) as HTMLElement[];
+  return items.map((item) => item.offsetLeft - items[0].offsetLeft);
 }
 
 /** Which items of a sideways list are fully in view, and whether an end is reached. Follows swipes and arrow keys too. */

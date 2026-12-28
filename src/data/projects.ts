@@ -214,7 +214,7 @@ export const projects: Project[] = [
     place: "Bern",
     canton: "Bern",
     type: "Interior",
-    material: "Stone",
+    material: "Timber",
     year: 2022,
     photo: "altstadt",
     alt: "Empty room with herringbone oak floor, stucco ceiling and tall windows",

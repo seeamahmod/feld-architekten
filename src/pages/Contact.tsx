@@ -112,7 +112,7 @@ export const ContactPage = () => (
 
     <section className="section-y">
       <div className="wrap grid gap-x-6 gap-y-16 lg:grid-cols-2">
-        <div id="follow" className="scroll-mt-28">
+        <div id="follow" className="scroll-mt-6">
           <h2 className="t-h3">Follow the work</h2>
           <p className="mt-4 max-w-[460px] text-stone">A real studio would link its channels here. This one is a concept, so there are no accounts to follow. What we would show:</p>
           <ul className="mt-8 max-w-[560px] border-t border-ink/16">
@@ -132,7 +132,7 @@ export const ContactPage = () => (
             </li>
           </ul>
         </div>
-        <div id="newsletter" className="scroll-mt-28">
+        <div id="newsletter" className="scroll-mt-6">
           <h2 className="t-h3">Newsletter</h2>
           <p className="mt-4 mb-8 max-w-[460px] text-stone">Four letters a year. One building, one detail, one mistake we made.</p>
           <Newsletter />

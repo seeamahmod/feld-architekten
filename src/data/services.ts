@@ -86,7 +86,7 @@ export const services: Service[] = [
     not: "For a new kitchen alone, a good joiner will serve you faster.",
     time: "8 to 14 months",
     fee: "Fixed fee after the survey",
-    projects: ["wohnung-laenggasse"],
+    projects: ["wohnung-laenggasse", "villa-seeblick"],
   },
   {
     slug: "plot-and-feasibility",

@@ -7,7 +7,7 @@ export const Partners = () => (
     <div className="wrap grid gap-x-6 gap-y-12 lg:grid-cols-3">
       <div className="flex flex-col items-start gap-6 lg:gap-7">
         <Label n="07">Partners</Label>
-        <h2 data-split className="t-h2-small">
+        <h2 data-split className="t-h2-small max-desk:text-balance">
           Two partners who still draw every project
         </h2>
         <p className="t-lead max-w-[424px] text-stone">Anna and Marco met at ETH Zürich in 2004. Every project at Feld has one of them as lead architect, from first visit to final handover.</p>

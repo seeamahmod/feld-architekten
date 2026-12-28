@@ -5,17 +5,20 @@ import { ConceptNote, TextLink } from "../components/ui";
 import { phases, type Phase } from "../data/process";
 
 /** Weeks in the middle of each range, to draw the whole time in one line. */
-const span: [label: string, weeks: number, dark: boolean][] = [
-  ["Site study", 3, true],
-  ["Concept", 6, false],
-  ["Permit drawings", 10, true],
-  ["Authority and neighbours", 20, false],
-  ["Detail and tender", 10, true],
-  ["Build", 65, false],
+const span: [label: string, weeks: number][] = [
+  ["Site study", 3],
+  ["Concept", 6],
+  ["Permit drawings", 10],
+  ["Permit decision", 20],
+  ["Detail and tender", 10],
+  ["Build", 65],
 ];
+const OTHERS = ["Permit decision"];
+const before = (i: number) => span.slice(0, i).reduce((sum, [, weeks]) => sum + weeks, 0);
+const total = before(span.length);
 
 const PhaseRow = ({ phase: p }: { phase: Phase }) => (
-  <li id={`phase-${p.n}`} className="grid scroll-mt-24 gap-x-6 gap-y-8 border-t border-ink/16 py-10 md:grid-cols-12 lg:py-16">
+  <li id={`phase-${p.n}`} className="grid scroll-mt-6 gap-x-6 gap-y-8 border-t border-ink/16 py-10 md:grid-cols-12 lg:py-16">
     <figure className="md:col-span-5 lg:col-span-4">
       <div data-draw className="aspect-square rounded-feld bg-mist p-6">
         <PhaseDrawing n={p.n} title={`Drawing of phase ${p.n}: ${p.drawing}`} />
@@ -65,15 +68,19 @@ export const ProcessPage = () => (
           The same time, drawn to scale
         </h2>
         <p className="t-lead mt-6 max-w-[560px] text-stone">A house of ours takes about two to two and a half years. More than half of it is building. The permit depends on people we cannot hurry.</p>
-        <ol className="mt-12 flex flex-col gap-4 lg:mt-16 lg:flex-row lg:gap-0">
-          {span.map(([label, weeks, dark]) => (
-            <li key={label} style={{ flexGrow: weeks }} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 lg:min-w-0 lg:basis-0 lg:grid-cols-1 lg:content-start">
-              <span aria-hidden="true" style={{ width: `${Math.max(3, (weeks / 65) * 100)}%` }} className={`col-span-full h-10 lg:h-16 lg:!w-full ${dark ? "bg-ink" : "bg-stone"}`} />
-              <span className="text-sm leading-[1.35] font-medium lg:pr-2 lg:[overflow-wrap:normal]">{label}</span>
-              <span className="t-mono text-stone lg:whitespace-nowrap">{weeks} wk</span>
+        <ol className="mt-12 border-t border-ink/16 lg:mt-16">
+          {span.map(([label, weeks], i) => (
+            <li key={label} className="grid items-center gap-x-6 gap-y-2 border-b border-ink/16 py-4 md:grid-cols-[200px_1fr]">
+              <p className="flex items-baseline justify-between gap-4 font-medium">
+                {label} <span className="t-mono text-stone">{weeks} wk</span>
+              </p>
+              <span aria-hidden="true" className="block h-3">
+                <span style={{ marginLeft: `${(before(i) / total) * 100}%`, width: `${(weeks / total) * 100}%` }} className={`block h-full ${OTHERS.includes(label) ? "border border-ink" : "bg-ink"}`} />
+              </span>
             </li>
           ))}
         </ol>
+        <p className="mt-4 text-sm text-stone">Black: our work. White: the time the authority and the neighbours take.</p>
         <div className="mt-12 flex flex-col items-start gap-8">
           <TextLink to="/permit-guide">How the permit works</TextLink>
           <ConceptNote>Concept content: average weeks of an invented studio. Your site will have its own times.</ConceptNote>

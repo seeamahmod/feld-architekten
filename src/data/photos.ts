@@ -16,6 +16,7 @@ export const focus: Partial<Record<PhotoName, string>> = {
   "haus-nebel": "78% 60%",
   "haus-huegel": "50% 30%",
   "haus-am-hang": "80% 50%",
+  "schulhaus-curtins": "50% 72%",
   "anna-brunner": "50% 10%",
   "marco-vitali": "50% 10%",
   "drawing-woman": "50% 10%",

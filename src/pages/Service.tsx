@@ -81,9 +81,12 @@ export function ServicePage() {
       <section className="pb-18 lg:pb-30">
         <div className="wrap">
           <h2 className="t-h3">Seen in these projects</h2>
-          <div className="mt-8 grid items-end gap-x-6 gap-y-10 md:grid-cols-3">
-            {s.projects.map((p) => (
-              <ProjectCard key={p} project={{ ...projectBySlug(p)!, shape: "tall" }} sizes="(min-width: 1366px) 424px, (min-width: 768px) 33vw, 100vw" />
+          {/* Each card grows with the proportion of its photo, so all photos in the row are equally high. */}
+          <div className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2 md:items-end lg:flex lg:items-start">
+            {s.projects.map(projectBySlug).map((p) => (
+              <div key={p!.slug} className={p!.shape === "wide" ? "min-w-0 lg:max-w-[872px] lg:basis-0 lg:grow-[872]" : "min-w-0 lg:max-w-[424px] lg:basis-0 lg:grow-[424]"}>
+                <ProjectCard project={p!} sizes="(min-width: 768px) 60vw, 100vw" />
+              </div>
             ))}
           </div>
           <nav aria-label="Other services" className="mt-16 flex flex-col border-t border-ink/16 lg:mt-24">

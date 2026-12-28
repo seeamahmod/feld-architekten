@@ -3,7 +3,7 @@ import type { Article } from "../data/journal";
 import { FauxLink } from "./ui";
 
 export const ArticleCard = ({ article: a }: { article: Article }) => (
-  <Link to={`/journal/${a.slug}`} className="flex h-full min-h-[270px] flex-col justify-between gap-5 rounded-feld bg-mist p-6 transition-colors duration-300 hover:bg-ash lg:min-h-[222px] lg:gap-0 lg:p-7">
+  <Link to={`/journal/${a.slug}`} className="flex h-full min-h-[270px] flex-col justify-between gap-5 rounded-feld bg-mist p-6 transition-colors duration-300 hover:bg-ash desk:min-h-[222px] desk:gap-0 desk:p-7">
     <span className="t-mono flex justify-between gap-4">
       {a.kind}
       <span className="text-stone">{a.date}</span>

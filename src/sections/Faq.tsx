@@ -7,7 +7,7 @@ export const Faq = () => (
     <div className="wrap grid gap-x-6 gap-y-10 lg:grid-cols-12">
       <div className="flex flex-col gap-6 lg:col-span-4 lg:gap-7">
         <Label n="10">FAQ</Label>
-        <h2 data-split className="t-h2-small">
+        <h2 data-split className="t-h2-small max-desk:text-balance">
           Questions clients ask us first
         </h2>
       </div>

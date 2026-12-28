@@ -21,7 +21,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+  html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
   body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }

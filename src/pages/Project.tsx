@@ -76,7 +76,7 @@ export function ProjectPage() {
 
       <section className="section-y">
         <div className="wrap flex flex-col">
-          <h2 className="sr-only">About the project</h2>
+          <h2 className="t-mono mb-5 text-stone">About the project</h2>
           {story.map(([title, text]) => (
             <div key={title} data-reveal className="grid gap-x-6 gap-y-3 border-t border-ink/16 py-8 lg:grid-cols-12 lg:py-10">
               <h3 className="t-card lg:col-span-4">{title}</h3>

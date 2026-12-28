@@ -68,12 +68,12 @@ type HeadProps = {
 /** Label in the first four columns, heading in the other eight. */
 export const SectionHead = ({ n, label, title, width = "max-w-[640px]", aside, link, low }: HeadProps) => (
   <div className={`grid gap-x-6 gap-y-6 lg:grid-cols-12 ${low ? "lg:items-end" : ""}`}>
-    <div className={`flex items-center justify-between gap-6 lg:col-span-4 lg:pt-3 ${low ? "" : "lg:self-start"}`}>
+    <div className={`flex items-center justify-between gap-3 lg:col-span-4 lg:gap-6 lg:pt-3 ${low ? "" : "lg:self-start"}`}>
       <Label n={n}>{label}</Label>
       {aside}
     </div>
     <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end lg:col-span-8">
-      <h2 data-split className={`t-h2 ${width}`}>
+      <h2 data-split className={`t-h2 max-desk:text-balance ${width}`}>
         {title}
       </h2>
       {link}

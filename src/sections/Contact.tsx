@@ -11,7 +11,7 @@ export const Contact = () => (
         <br />
         <span className="text-stone">Let’s walk it together.</span>
       </h2>
-      <div className="mt-10 grid gap-6 border-t border-ink/16 pt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+      <div className="mt-10 grid gap-6 border-t border-ink/16 pt-8 sm:grid-cols-2 lg:mt-14 desk:grid-cols-4">
         {contact.map((c) => (
           <p key={c.label} className="flex flex-col gap-2">
             <span className="t-mono text-stone">{c.label}</span>
@@ -20,7 +20,7 @@ export const Contact = () => (
             </Link>
           </p>
         ))}
-        <div className="flex items-end lg:justify-end">
+        <div className="flex items-end desk:justify-end">
           <ButtonLink to="/site-visit" className="max-sm:w-full">
             Book a free site visit
           </ButtonLink>

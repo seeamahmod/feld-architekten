@@ -40,19 +40,19 @@ export function Hero() {
           </div>
           <div className="hero-after mt-9 grid gap-x-6 gap-y-8 md:grid-cols-2 md:items-end lg:mt-14">
             <p className="t-lead text-stone max-md:max-w-[440px]">Houses, schools and housing across Switzerland, designed around light, slope and the people who live there.</p>
-            <div className="flex flex-wrap gap-3 lg:flex-nowrap">
-              <ButtonLink to="/projects" className="max-sm:grow whitespace-nowrap lg:max-desk:px-4">
+            <div className="flex flex-wrap gap-3 desk:flex-nowrap">
+              <ButtonLink to="/projects" className="max-sm:grow whitespace-nowrap">
                 View projects
               </ButtonLink>
-              <ButtonLink to="/site-visit" tone="line" className="max-sm:grow whitespace-nowrap bg-white lg:max-desk:px-4">
+              <ButtonLink to="/site-visit" tone="line" className="max-sm:grow whitespace-nowrap bg-white">
                 Book a site visit
               </ButtonLink>
             </div>
           </div>
         </div>
         <figure data-drift="48" className="lg:col-span-4">
-          <div className="hero-photo relative aspect-square overflow-hidden rounded-feld bg-ash sm:aspect-[4/3] lg:aspect-[424/600]">
-            <Photo name={house.photo} alt={house.alt} sizes="(min-width: 1366px) 424px, (min-width: 1024px) 33vw, 100vw" priority />
+          <div className="hero-photo relative aspect-square overflow-hidden rounded-feld bg-ash lg:aspect-[424/600]">
+            <Photo name={house.photo} alt={house.alt} sizes="(min-width: 1366px) 424px, (min-width: 1024px) 33vw, 100vw" className="max-lg:object-[80%_12%]!" priority />
           </div>
           <figcaption className="t-mono mt-3 flex justify-between gap-4">
             Haus am Hang <span className="text-stone">Rüschlikon, 2024</span>

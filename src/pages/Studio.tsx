@@ -34,7 +34,7 @@ export const StudioPage = () => (
 
     <section className="section-y">
       <div className="wrap">
-        <h2 className="sr-only">What we believe</h2>
+        <h2 className="t-mono mb-5 text-stone">What we believe</h2>
         {beliefs.map(([title, text], i) => (
           <div key={title} data-reveal className="grid gap-x-6 gap-y-3 border-t border-ink/16 py-8 lg:grid-cols-12 lg:py-12">
             {/* The stairs of the headline on the home page, now as a list */}

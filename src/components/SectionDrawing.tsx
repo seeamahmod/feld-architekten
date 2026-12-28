@@ -12,19 +12,23 @@ const mix = (from: number, to: number, p: number) => from + (to - from) * p;
 /** Ground heights on the way from the flat field (p = 0) to the real slope (p = 1). */
 const heights = (ground: number[], p: number) => ground.map((y) => mix(FLAT, y, p));
 
+/** How fast the ground falls at one of the eleven points. */
+const fall = (ys: number[], i: number) => (ys[Math.min(10, i + 1)] - ys[Math.max(0, i - 1)]) / 2;
+
 /** A soft line through the heights. */
 function line(ys: number[]) {
-  return ys.reduce((path, y, i) => {
-    if (!i) return `M0 ${y.toFixed(1)}`;
-    const middle = (i - 0.5) * STEP;
-    return `${path}C${middle} ${ys[i - 1].toFixed(1)} ${middle} ${y.toFixed(1)} ${i * STEP} ${y.toFixed(1)}`;
-  }, "");
+  return ys.slice(1).reduce((path, y, i) => {
+    const x = i * STEP;
+    return `${path}C${x + STEP / 3} ${(ys[i] + fall(ys, i) / 3).toFixed(1)} ${x + (STEP * 2) / 3} ${(y - fall(ys, i + 1) / 3).toFixed(1)} ${x + STEP} ${y.toFixed(1)}`;
+  }, `M0 ${ys[0].toFixed(1)}`);
 }
 
+/** Height of that same line anywhere between the points. */
 function groundAt(x: number, ys: number[]) {
   const i = Math.min(9, Math.floor(x / STEP));
   const t = x / STEP - i;
-  return mix(ys[i], ys[i + 1], t * t * (3 - 2 * t));
+  const s = 1 - t;
+  return ys[i] * s ** 3 + 3 * (ys[i] + fall(ys, i) / 3) * s * s * t + 3 * (ys[i + 1] - fall(ys, i + 1) / 3) * s * t * t + ys[i + 1] * t ** 3;
 }
 
 /** A cut through hill and house. The hill rises out of a flat field, then the house sits down on it. */
@@ -93,7 +97,7 @@ export function SectionDrawing({ drawing: d, title }: { drawing: Drawing; title:
         {d.levels.map(([y, text]) => (
           <g key={text}>
             <path d={`M${d.levelX - 12} ${y}h26M${d.levelX - 5} ${y - 7}h10l-5 7z`} />
-            <text x={d.levelX + 18} y={y + 4} stroke="none">
+            <text x={d.levelX + 18} y={y - 4} stroke="none">
               {text}
             </text>
           </g>

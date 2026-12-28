@@ -9,8 +9,8 @@ export const TeamPage = () => (
     <PageHead label="Partners and team" title="Two partners, 22 colleagues" lead="One of the partners leads your project. One project architect works with you every day. Both names stay the same until the handover." />
 
     <section className="pb-18 lg:pb-30">
-      <h2 className="sr-only">Partners</h2>
       <div className="wrap flex flex-col gap-16 lg:gap-24">
+        <h2 className="t-mono -mb-11 text-stone lg:-mb-19">Partners</h2>
         {partners.map((p, i) => (
           <article key={p.name} id={p.name.split(" ")[0].toLowerCase()} className="grid items-end gap-x-6 gap-y-8 md:grid-cols-12">
             <div className={`md:col-span-6 lg:col-span-5 ${i % 2 ? "md:order-2 lg:col-start-8" : ""}`}>
