@@ -18,7 +18,7 @@ const before = (i: number) => span.slice(0, i).reduce((sum, [, weeks]) => sum + 
 const total = before(span.length);
 
 const PhaseRow = ({ phase: p }: { phase: Phase }) => (
-  <li id={`phase-${p.n}`} className="grid scroll-mt-6 gap-x-6 gap-y-8 border-t border-ink/16 py-10 md:grid-cols-12 lg:py-16">
+  <li id={`phase-${p.n}`} className="grid gap-x-6 gap-y-8 border-t border-ink/16 py-10 md:grid-cols-12 lg:py-16">
     <figure className="md:col-span-5 lg:col-span-4">
       <div data-draw className="aspect-square rounded-feld bg-mist p-6">
         <PhaseDrawing n={p.n} title={`Drawing of phase ${p.n}: ${p.drawing}`} />

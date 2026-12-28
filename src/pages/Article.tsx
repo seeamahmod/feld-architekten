@@ -47,7 +47,7 @@ export function ArticlePage() {
           </nav>
           <div className="flex max-w-[680px] flex-col gap-12 lg:col-span-8">
             {a.sections.map((s) => (
-              <section key={s.title} id={idOf(s.title)} className="scroll-mt-6">
+              <section key={s.title} id={idOf(s.title)}>
                 <h2 className="t-h3">{s.title}</h2>
                 {s.text.map((t) => (
                   <p key={t} className="mt-4 text-lg leading-[1.6] text-stone">
