@@ -57,6 +57,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 /*  data-reveal           fade and rise on enter                        */
 /*  data-stagger          children follow one after another             */
 /*  data-count            number counts up from 0                       */
+/*  data-draw             drawing appears as if the pen moved across    */
 /* ------------------------------------------------------------------ */
 
 const all = (root: HTMLElement, name: string) => root.querySelectorAll<HTMLElement>(`[data-${name}]`);
@@ -103,6 +104,12 @@ function setupReveals(root: HTMLElement) {
   });
 }
 
+function setupDrawings(root: HTMLElement) {
+  all(root, "draw").forEach((el) => {
+    gsap.fromTo(el, { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.8, ease: "power2.inOut", scrollTrigger: enter(el, "top 80%") });
+  });
+}
+
 function setupCounts(root: HTMLElement) {
   all(root, "count").forEach((el) => {
     const state = { v: 0 };
@@ -137,6 +144,7 @@ export function useScrollFx(rootRef: React.RefObject<HTMLElement | null>, key: s
         setupPhotos(root);
         setupSplits(root);
         setupReveals(root);
+        setupDrawings(root);
         setupCounts(root);
       }, root);
       ScrollTrigger.refresh();

@@ -93,6 +93,7 @@ html.fx .hero-after { animation: settle 0.8s var(--ease-out-soft) 0.35s both; }
 
 /* Process timeline: --p runs from 0 to the number of phases, everything else follows from it. */
 .phase-fill { transform: scaleX(clamp(0, var(--p, 0) - var(--i), 1)); transform-origin: left; }
+.phase-walker { --here: calc(var(--p, 0) - var(--i)); left: calc(clamp(0, var(--here), 1) * 100% - 4px); opacity: min(clamp(0, var(--here) * 40, 1), clamp(0, (1 - var(--here)) * 40, 1)); }
 .phase-dot { opacity: clamp(0, (var(--p, 0) - var(--i)) * 12 + var(--first, 0), 1); }
 
 /* Hide animated text until it has been split. boot.js adds .fx and removes it again if the app never starts. */

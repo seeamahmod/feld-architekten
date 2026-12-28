@@ -1,11 +1,10 @@
 export type Errors<T> = Partial<Record<keyof T, string>>;
 
-const required = (value: string, message: string) => (value.trim() ? undefined : message);
+export const need = (value: string, message: string) => (value.trim() ? undefined : message);
 
-export const checkName = (v: string) => required(v, "Please tell us your name.");
+export const checkName = (v: string) => need(v, "Please tell us your name.");
 export const checkEmail = (v: string) =>
-  required(v, "Please add an email address.") ?? (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? undefined : "That email does not look complete.");
-export const need = required;
+  need(v, "Please add an email address.") ?? (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? undefined : "That email does not look complete.");
 
 /** Drops the fields that are fine, so an empty object means the form can go. */
 export function clean<T extends object>(errors: Errors<T>): Errors<T> {

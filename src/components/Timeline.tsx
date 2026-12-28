@@ -37,6 +37,7 @@ export function Timeline() {
               </span>
               <span className="relative h-px grow bg-ink/24">
                 <span className="phase-fill absolute inset-0 bg-ink" />
+                <span className="phase-walker absolute -top-[3px] size-[7px] rounded-full bg-ink" />
               </span>
             </span>
             <span className="t-mono mt-5">
