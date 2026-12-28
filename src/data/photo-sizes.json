@@ -1,0 +1,158 @@
+{
+  "altstadt-window": [
+    1200,
+    1500
+  ],
+  "altstadt": [
+    1200,
+    1200
+  ],
+  "anna-brunner": [
+    1024,
+    1280
+  ],
+  "bath-oak": [
+    1200,
+    840
+  ],
+  "bench-hall": [
+    1200,
+    1500
+  ],
+  "bibliothek": [
+    1600,
+    1205
+  ],
+  "concrete-corner": [
+    1200,
+    904
+  ],
+  "concrete-model": [
+    1200,
+    675
+  ],
+  "courtyard-timber": [
+    1200,
+    1500
+  ],
+  "dark-glass": [
+    1200,
+    1200
+  ],
+  "drawing-board": [
+    1200,
+    675
+  ],
+  "drawing-woman": [
+    1200,
+    1600
+  ],
+  "framed-view": [
+    1200,
+    1200
+  ],
+  "glazing": [
+    1200,
+    1600
+  ],
+  "grass-court": [
+    1200,
+    904
+  ],
+  "haus-am-hang": [
+    1024,
+    1536
+  ],
+  "haus-am-ufer": [
+    1600,
+    1244
+  ],
+  "haus-huegel": [
+    1200,
+    1600
+  ],
+  "haus-nebel": [
+    1600,
+    1067
+  ],
+  "long-table": [
+    1200,
+    1500
+  ],
+  "marco-vitali": [
+    1024,
+    1280
+  ],
+  "model-hands": [
+    1200,
+    1593
+  ],
+  "oak-room": [
+    1200,
+    1791
+  ],
+  "oak-stair": [
+    1024,
+    1024
+  ],
+  "oak-sun": [
+    1200,
+    1600
+  ],
+  "old-window": [
+    1200,
+    1593
+  ],
+  "plaster-stair": [
+    1200,
+    1500
+  ],
+  "schulhaus-curtins": [
+    1024,
+    1280
+  ],
+  "siedlung": [
+    1600,
+    1067
+  ],
+  "sketch-hands": [
+    1200,
+    1600
+  ],
+  "skylight-hall": [
+    1600,
+    900
+  ],
+  "studio-table": [
+    2560,
+    1440
+  ],
+  "tall-room": [
+    1200,
+    1200
+  ],
+  "timber-frame": [
+    1200,
+    1593
+  ],
+  "valley": [
+    1200,
+    1500
+  ],
+  "villa-seeblick": [
+    1536,
+    1024
+  ],
+  "white-stair": [
+    1200,
+    1697
+  ],
+  "window-chair": [
+    1200,
+    1593
+  ],
+  "wohnhof-kanzlei": [
+    1024,
+    1280
+  ]
+}

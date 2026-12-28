@@ -1,0 +1,12 @@
+export { ArrowLeftIcon } from "./ArrowLeft";
+export { ArrowRightIcon } from "./ArrowRight";
+export { ArrowUpRightIcon } from "./ArrowUpRight";
+export { CheckIcon } from "./Check";
+export { ChevronDownIcon } from "./ChevronDown";
+export { CloseIcon } from "./Close";
+export { InstagramIcon } from "./Instagram";
+export { LinkedinIcon } from "./Linkedin";
+export { MenuIcon } from "./Menu";
+export { MinusIcon } from "./Minus";
+export { PlusIcon } from "./Plus";
+export type { IconProps } from "./Icon";
